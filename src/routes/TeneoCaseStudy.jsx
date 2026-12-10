@@ -67,7 +67,7 @@ const ICON_OPTIONS = [
 // that shows it -> iterations -> outcome. Rules from
 // agent-team/projects/portfolio-teneo/research.md (RED FLAGS): no brand drug
 // names, no muscle-preservation or medical claims, don't imply Ryan takes
-// GLP-1 medication, and Teneo is not live yet (say "launching soon").
+// GLP-1 medication. Teneo went live on the App Store in late Nov 2026.
 //
 // The problem and the evidence are paired on purpose: the problem is about
 // the medication week and protein, so the evidence is about side effects and
@@ -95,14 +95,14 @@ export default function TeneoCaseStudy() {
           <p className="cs-hero__line">
             Teneo is a protein and strength app for people on GLP-1 medication. Its plan changes with the days of
             the shot week, and a one-tap check-in lets you overrule it. I designed and built it solo, and it&rsquo;s
-            launching on the App Store soon.
+            live on the App Store.
           </p>
           <div className="cs-hero__frame">
             <span>Solo: research, design &amp; engineering</span>
             <span className="cs-hero__dot" aria-hidden="true" />
             <span>Native iOS (SwiftUI)</span>
             <span className="cs-hero__dot" aria-hidden="true" />
-            <span>Launching soon</span>
+            <span>Live on the App Store</span>
           </div>
           {/* Plain numbers, no count-up. Each is a research benchmark the design
               answers, not a feature count.
@@ -359,7 +359,7 @@ export default function TeneoCaseStudy() {
         </ol>
       </ScrollReveal>
 
-      {/* Benchmarks. Teneo is pre-launch: no usage data exists, so the
+      {/* Benchmarks. Teneo launched late Nov 2026: too early for usage data, so the
           "After launch" column is the plan, not results.
           Dose: Needs-Fit job 1 (34%); GLP-1 and shot tracking.md (Shotsy 40%
           of its 1-2 star reviews). Protein: Frontiers 2025 (43% at 1.2 g/kg).
@@ -372,7 +372,7 @@ export default function TeneoCaseStudy() {
       <ScrollReveal as="section" className="cs-section">
         <h2 className="cs-section__heading">Benchmarks, and what I&rsquo;ll measure</h2>
         <p className="cs-section__lede">
-          Teneo isn&rsquo;t live yet, so there are no usage numbers to show. Each design starts from a benchmark in the
+          Teneo just launched, so it&rsquo;s too early for usage numbers. Each design starts from a benchmark in the
           research, and each has the metric I&rsquo;ll watch after launch.
         </p>
         <div className="cs-bench">
@@ -613,6 +613,49 @@ export default function TeneoCaseStudy() {
         </ScrollReveal>
       </section>
 
+      {/* Design foundations: Ryan's stated design direction (native SwiftUI,
+          HIG, SF Pro only, dark performance UI, ice blue accent, no emojis;
+          Oura and WHOOP studied for patterns, not look or fonts) and optional
+          accounts (Sign in with Apple or email code; without one, data stays
+          on the phone). */}
+      <ScrollReveal as="section" className="cs-section">
+        <h2 className="cs-section__heading">Design foundations</h2>
+        <p className="cs-section__lede">
+          The decisions above sit on a few rules that held across every screen.
+        </p>
+        <dl className="cs-snapshot cs-snapshot--four">
+          <div>
+            <dt>Native first</dt>
+            <dd>
+              Built in SwiftUI to Apple&rsquo;s Human Interface Guidelines, with SF Pro only and standard iOS patterns.
+              People already know how an iPhone app works, so Teneo doesn&rsquo;t make them learn a new one.
+            </dd>
+          </div>
+          <div>
+            <dt>Calm and focused</dt>
+            <dd>
+              A dark, performance-style UI with one ice-blue accent and no emojis. With one accent color, the thing
+              that matters today is always the brightest thing on screen.
+            </dd>
+          </div>
+          <div>
+            <dt>Private by default</dt>
+            <dd>
+              Accounts are optional. Without one, everything stays on the phone. Sign in with Apple or an email code
+              only if you want sync. Health and medication data is personal, so the app earns trust before it asks
+              for anything.
+            </dd>
+          </div>
+          <div>
+            <dt>Learn from the best, look like no one</dt>
+            <dd>
+              I studied Oura and WHOOP for how they surface daily readiness, then built Teneo&rsquo;s own system
+              instead of borrowing their look or fonts.
+            </dd>
+          </div>
+        </dl>
+      </ScrollReveal>
+
       <ScrollReveal as="section" className="cs-section">
         <h2 className="cs-section__heading">Iterations</h2>
 
@@ -680,7 +723,10 @@ export default function TeneoCaseStudy() {
         </div>
       </ScrollReveal>
 
-      {/* Status: built, submitted, launching soon. Source-notes claim:
+      {/* Status: live on the App Store since late Nov 2026. Launch feedback and
+          the planned changes are Ryan's (weight as a first-class focus, Fuel as
+          the second tab with Train in the middle, meals by breakfast, lunch,
+          dinner and snacks, named saved meals, an in-depth weight screen). Source-notes claim:
           brain/Teneo/App Store/Review 2026-11-18 (citations shipped in build 14). */}
       {/* The system: Figma file 306y3w44sU8GhSBxqn9ozE. Counts from the file
           on 2026-11-18 (projects/teneo-case-study/audit.md section 4):
@@ -720,12 +766,18 @@ export default function TeneoCaseStudy() {
       <ScrollReveal as="section" className="cs-section cs-outcome">
         <h2 className="cs-section__heading">Outcome</h2>
         <p>
-          Teneo is built, submitted to the App Store, and launching soon. Every health number in the app opens a short
+          Teneo is live on the App Store. Every health number in the app opens a short
           note on how Teneo sets it and the source behind it, so the plan never asks to be taken on faith.
         </p>
         <p>
-          <strong>Next:</strong> launch, then track the metrics above, starting with whether people answer the
-          check-in on low days and where onboarding loses them.
+          <strong>What launch taught me:</strong> early users said weight matters to them as much as strength. I had
+          treated weight as a side number. So the next release makes it a first-class focus: Fuel becomes the second
+          tab with Train in the middle, meals are grouped into breakfast, lunch, dinner and snacks, saved meals log
+          again in one tap, and weight gets its own in-depth screen.
+        </p>
+        <p>
+          <strong>Next:</strong> ship that update, then track the metrics above, starting with whether people answer
+          the check-in on low days and where onboarding loses them.
         </p>
         <div className="cs-next__cta">
           <Link className="cs-next__back" to="/" state={{ scrollTo: 'work' }}>
